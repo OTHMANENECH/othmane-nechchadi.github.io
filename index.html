@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Othmane Nechchadi | Cybersecurity Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:       #060a0f;
+    --bg2:      #0c1219;
+    --bg3:      #111922;
+    --green:    #00ff9d;
+    --green-d:  #00c97a;
+    --cyan:     #00d4ff;
+    --red:      #ff4757;
+    --yellow:   #ffd32a;
+    --text:     #c8d6e5;
+    --text-dim: #6b7f94;
+    --border:   rgba(0,255,157,0.12);
+    --mono:     'Share Tech Mono', monospace;
+    --sans:     'DM Sans', sans-serif;
+    --display:  'Syne', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: .35;
+  }
+
+  /* ─── SCANLINES ─── */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.07) 2px,rgba(0,0,0,.07) 4px);
+    pointer-events: none; z-index: 0;
+  }
+
+  a { color: var(--green); text-decoration: none; }
+  a:hover { color: var(--cyan); }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5vw;
+    background: rgba(6,10,15,.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--green);
+    letter-spacing: .08em;
+  }
+  .nav-logo span { color: var(--text-dim); }
+
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 5vw 80px;
+    position: relative;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+  }
+
+  .terminal-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 12px;
+    color: var(--green); letter-spacing: .12em;
+    margin-bottom: 24px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    background: rgba(0,255,157,.04);
+    border-radius: 2px;
+  }
+  .terminal-badge::before {
+    content: '▶';
+    color: var(--green);
+  }
+
+  .hero-name {
+    font-family: var(--display);
+    font-size: clamp(42px, 6vw, 80px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.02em;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .hero-name .accent { color: var(--green); }
+
+  .hero-title {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--cyan);
+    letter-spacing: .08em;
+    margin-bottom: 28px;
+  }
+
+  .hero-bio {
+    font-size: 16px;
+    color: var(--text);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .1em;
+    text-transform: uppercase; padding: 12px 28px;
+    border-radius: 2px; cursor: pointer; transition: all .2s;
+    border: 1px solid;
+  }
+  .btn-primary {
+    background: var(--green); color: var(--bg);
+    border-color: var(--green);
+  }
+  .btn-primary:hover { background: var(--green-d); color: var(--bg); }
+  .btn-outline {
+    background: transparent; color: var(--green);
+    border-color: var(--border);
+  }
+  .btn-outline:hover { border-color: var(--green); background: rgba(0,255,157,.05); }
+
+  /* Terminal card */
+  .terminal-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+  .terminal-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 16px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #ffbd2e; }
+  .dot-g { background: #28ca41; }
+  .terminal-body { padding: 20px; line-height: 2; }
+  .t-dim { color: var(--text-dim); }
+  .t-green { color: var(--green); }
+  .t-cyan { color: var(--cyan); }
+  .t-yellow { color: var(--yellow); }
+  .t-red { color: var(--red); }
+
+  /* Blinking cursor */
+  .cursor::after {
+    content: '█';
+    animation: blink 1s step-end infinite;
+    color: var(--green);
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ─── SECTION WRAPPER ─── */
+  section { padding: 100px 5vw; position: relative; }
+  .section-header { margin-bottom: 56px; }
+  .section-label {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .2em;
+    color: var(--green); text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--display); font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800; color: #fff; line-height: 1.1;
+  }
+  .section-line {
+    width: 48px; height: 2px; background: var(--green);
+    margin-top: 16px;
+  }
+
+  /* ─── ABOUT / STATS ─── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+  }
+  .stat-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 32px 24px;
+    text-align: center;
+    transition: border-color .2s, background .2s;
+  }
+  .stat-box:hover { border-color: var(--green); background: rgba(0,255,157,.03); }
+  .stat-num {
+    font-family: var(--display); font-size: 40px; font-weight: 800;
+    color: var(--green); line-height: 1;
+  }
+  .stat-label { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-top: 8px; letter-spacing: .1em; }
+
+  /* ─── EXPERIENCE ─── */
+  .exp-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 36px;
+    margin-bottom: 16px;
+    transition: border-color .2s;
+    position: relative;
+  }
+  .exp-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--green);
+    border-radius: 4px 0 0 4px;
+  }
+  .exp-card:hover { border-color: rgba(0,255,157,.3); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+  .exp-role { font-family: var(--display); font-size: 18px; font-weight: 700; color: #fff; }
+  .exp-date { font-family: var(--mono); font-size: 11px; color: var(--green); letter-spacing: .08em; }
+  .exp-company { font-family: var(--mono); font-size: 12px; color: var(--cyan); margin-bottom: 16px; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    color: var(--text);
+    padding: 4px 0 4px 20px;
+    position: relative;
+    font-size: 14px;
+  }
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--green);
+  }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+    transition: all .25s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover {
+    border-color: rgba(0,255,157,.35);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,255,157,.06);
+  }
+  .project-tag {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--green);
+    padding: 3px 10px; border: 1px solid var(--border);
+    border-radius: 2px; display: inline-block; margin-bottom: 16px;
+    width: fit-content;
+  }
+  .project-name {
+    font-family: var(--display); font-size: 18px; font-weight: 700;
+    color: #fff; margin-bottom: 10px;
+  }
+  .project-desc {
+    font-size: 13.5px; color: var(--text-dim); line-height: 1.6;
+    flex: 1; margin-bottom: 20px;
+  }
+  .project-stack {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .stack-tag {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--cyan); background: rgba(0,212,255,.07);
+    border: 1px solid rgba(0,212,255,.18);
+    padding: 3px 9px; border-radius: 2px;
+  }
+
+  /* ─── CERTIFICATIONS ─── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .cert-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 24px;
+    display: flex; align-items: center; gap: 16px;
+    transition: border-color .2s;
+  }
+  .cert-card:hover { border-color: rgba(0,255,157,.3); }
+  .cert-icon {
+    width: 40px; height: 40px; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .cert-name { font-size: 13px; font-weight: 500; color: #fff; margin-bottom: 3px; }
+  .cert-issuer { font-family: var(--mono); font-size: 10px; color: var(--text-dim); letter-spacing: .08em; }
+  .cert-year { font-family: var(--mono); font-size: 10px; color: var(--green); margin-top: 3px; }
+
+  /* ─── SKILLS ─── */
+  .skills-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .skill-group {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+  }
+  .skill-group-title {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .15em;
+    color: var(--green); text-transform: uppercase; margin-bottom: 16px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--text); background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 2px;
+    transition: border-color .15s, color .15s;
+  }
+  .skill-tag:hover { border-color: var(--green); color: var(--green); }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--bg2); border-top: 1px solid var(--border); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 14px;
+    padding: 18px 24px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 12px;
+    transition: border-color .2s, background .2s;
+    color: var(--text);
+    font-size: 14px;
+  }
+  .contact-link:hover {
+    border-color: var(--green);
+    background: rgba(0,255,157,.04);
+    color: var(--green);
+  }
+  .contact-link-icon { font-size: 18px; }
+  .contact-link-label { font-family: var(--mono); font-size: 11px; color: var(--text-dim); letter-spacing: .08em; display: block; }
+  .contact-link-value { color: inherit; font-size: 14px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 32px 5vw;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 11px; color: var(--text-dim);
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px; background: var(--border); margin: 0;
+  }
+
+  /* ─── ANIMATE ON SCROLL ─── */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .terminal-card { display: none; }
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+
+  /* Glitch effect on name hover */
+  .hero-name:hover .accent {
+    animation: glitch .3s steps(2,end) 2;
+  }
+  @keyframes glitch {
+    0%   { text-shadow: 2px 0 var(--cyan), -2px 0 var(--red); }
+    25%  { text-shadow: -2px 0 var(--cyan), 2px 0 var(--red); }
+    50%  { text-shadow: 2px 2px var(--cyan), -2px -2px var(--red); }
+    100% { text-shadow: none; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--green); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>~/</span>othmane-nechchadi</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certs</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="terminal-badge">ENSA Khouribga — RIC / Cybersecurity 2024–Present</div>
+      <h1 class="hero-name"><span class="accent">OTHMANE</span><br>NECHCHADI</h1>
+      <p class="hero-title">// Cybersecurity & Intelligent Networks Engineer</p>
+      <p class="hero-bio">
+        Final-year engineering student at ENSA Khouribga, specialising in OT/ICS security,
+        SOC operations, and threat detection. Passionate about securing industrial systems,
+        building automated detection pipelines, and bridging the gap between IT and OT environments.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Get in Touch</a>
+        <a href="#projects" class="btn btn-outline">View Projects</a>
+      </div>
+    </div>
+
+    <div class="terminal-card">
+      <div class="terminal-bar">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <span style="font-size:11px;color:var(--text-dim);margin-left:8px;">nechchadi@khouribga:~$</span>
+      </div>
+      <div class="terminal-body">
+        <div><span class="t-dim">$</span> <span class="t-green">whoami</span></div>
+        <div class="t-cyan">othmane.nechchadi</div>
+        <br>
+        <div><span class="t-dim">$</span> <span class="t-green">cat profile.json</span></div>
+        <div style="color:#fff">{</div>
+        <div>&nbsp;&nbsp;<span class="t-yellow">"role"</span>: <span class="t-cyan">"Cybersecurity Engineer"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="t-yellow">"school"</span>: <span class="t-cyan">"ENSA Khouribga"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="t-yellow">"focus"</span>: [</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-cyan">"OT/ICS Security"</span>,</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-cyan">"SOC / SIEM"</span>,</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-cyan">"Threat Detection"</span></div>
+        <div>&nbsp;&nbsp;],</div>
+        <div>&nbsp;&nbsp;<span class="t-yellow">"status"</span>: <span class="t-green">"Open to PFA 2026"</span></div>
+        <div style="color:#fff">}</div>
+        <br>
+        <div><span class="t-dim">$</span> <span class="t-green">ping c2-server</span></div>
+        <div><span class="t-red">BLOCKED</span> <span class="t-dim">— firewall active ✓</span></div>
+        <br>
+        <div><span class="t-dim">$</span> <span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / STATS -->
+<section id="about" style="padding-top:0">
+  <div class="stats-grid fade-in">
+    <div class="stat-box">
+      <div class="stat-num">7+</div>
+      <div class="stat-label">Certifications</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Projects</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">OT</div>
+      <div class="stat-label">ICS / SCADA Focus</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">SOC</div>
+      <div class="stat-label">Wazuh · MITRE ATT&CK</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <div class="section-label">// 01 — Experience</div>
+    <h2 class="section-title">Professional Background</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="exp-card fade-in">
+    <div class="exp-header">
+      <div class="exp-role">Cybersecurity & Intelligent Networks Intern</div>
+      <div class="exp-date">July – August 2025</div>
+    </div>
+    <div class="exp-company">OCP Group — MIK/G/E/E (Eaux, Électricité & Télécommunications) · Khouribga, Morocco</div>
+    <ul class="exp-bullets">
+      <li>Secured Modbus TCP communications to protect industrial control exchanges between PLCs (OT Security).</li>
+      <li>Contributed to a feasibility study for converting Komatsu 730E-10 mining trucks to green hydrogen (control, safety & operations).</li>
+      <li>Supported industrial supervision architecture design: CAN, private LTE, secure MQTT, SCADA — with technical recommendation documentation.</li>
+      <li>Implemented OT cybersecurity measures aligned with industrial best practices.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-in">
+    <div class="section-label">// 02 — Projects</div>
+    <h2 class="section-title">Academic & Personal Work</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card fade-in">
+      <span class="project-tag">SOC · Blue Team</span>
+      <div class="project-name">Automated SOC Deployment & Detection Coverage</div>
+      <div class="project-desc">
+        Designed and automatically deployed an open-source SOC architecture with Wazuh, OpenSearch, Sysmon and Auditd, orchestrated via Ansible. Centralised log ingestion, real-time threat correlation and detection coverage evaluation via MITRE ATT&CK Navigator. Metrics: MTTD, false-positive rate, coverage ratio.
+      </div>
+      <div class="project-stack">
+        <span class="stack-tag">Wazuh</span>
+        <span class="stack-tag">OpenSearch</span>
+        <span class="stack-tag">Ansible</span>
+        <span class="stack-tag">Sysmon</span>
+        <span class="stack-tag">MITRE ATT&CK</span>
+        <span class="stack-tag">Auditd</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <span class="project-tag">SIEM · EDR · Honeypot</span>
+      <div class="project-name">SIEM/EDR, Keylogger & Honeypot Infrastructure</div>
+      <div class="project-desc">
+        Full SOC lab under VirtualBox: pfSense firewall, Suricata IDS, Wazuh SIEM/EDR/FIM, Syslog-ng transport and automated Active Response. Real-time SYN Flood detection and blocking with custom decoders (filterlog, EVE JSON) and MITRE ATT&CK correlation.
+      </div>
+      <div class="project-stack">
+        <span class="stack-tag">pfSense</span>
+        <span class="stack-tag">Suricata</span>
+        <span class="stack-tag">Wazuh</span>
+        <span class="stack-tag">Syslog-ng</span>
+        <span class="stack-tag">VirtualBox</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <span class="project-tag">GRC · Risk Analysis</span>
+      <div class="project-name">Risk Analysis — ISO 27005 / EBIOS RM</div>
+      <div class="project-desc">
+        Complete threat modelling on a vaccine laboratory scenario: attacker profiling, attack path mapping, MITRE ATT&CK alignment, risk scoring and treatment plan generation following ISO 27005 and EBIOS RM methodologies.
+      </div>
+      <div class="project-stack">
+        <span class="stack-tag">ISO 27005</span>
+        <span class="stack-tag">EBIOS RM</span>
+        <span class="stack-tag">MITRE ATT&CK</span>
+        <span class="stack-tag">STRIDE</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <span class="project-tag">Malware Analysis</span>
+      <div class="project-name">Static & Dynamic Malware Analysis — brbbot.exe</div>
+      <div class="project-desc">
+        Full malware analysis lab on brbbot.exe in an isolated VirtualBox environment. Static analysis via PEStudio (imports, entropy, hashes), dynamic analysis via Procmon and Regshot (+227,852 registry keys delta). IoC identification and C2 behaviour classification.
+      </div>
+      <div class="project-stack">
+        <span class="stack-tag">PEStudio</span>
+        <span class="stack-tag">Procmon</span>
+        <span class="stack-tag">Regshot</span>
+        <span class="stack-tag">Sysmon</span>
+        <span class="stack-tag">VirtualBox</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <span class="project-tag">Virtualisation · Storage</span>
+      <div class="project-name">iSCSI Configuration — ESXi & TrueNAS</div>
+      <div class="project-desc">
+        Lab deployment of an iSCSI SAN between VMware ESXi (Type-1 hypervisor) and TrueNAS in a VMware Workstation environment. Storage target configuration, initiator mapping and datastore provisioning.
+      </div>
+      <div class="project-stack">
+        <span class="stack-tag">VMware ESXi</span>
+        <span class="stack-tag">TrueNAS</span>
+        <span class="stack-tag">iSCSI</span>
+        <span class="stack-tag">VMware Workstation</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <span class="project-tag">Web · Dev</span>
+      <div class="project-name">Task Management Web Application</div>
+      <div class="project-desc">
+        Full-stack task management platform developed with HTML, CSS, PHP and XAMPP with MySQL database integration for CRUD operations, user sessions and task tracking.
+      </div>
+      <div class="project-stack">
+        <span class="stack-tag">PHP</span>
+        <span class="stack-tag">HTML/CSS</span>
+        <span class="stack-tag">MySQL</span>
+        <span class="stack-tag">XAMPP</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header fade-in">
+    <div class="section-label">// 03 — Certifications</div>
+    <h2 class="section-title">Credentials</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="certs-grid">
+
+    <div class="cert-card fade-in">
+      <div class="cert-icon" style="background:rgba(255,153,0,.1)">☁️</div>
+      <div>
+        <div class="cert-name">AWS Cloud Security Foundations</div>
+        <div class="cert-issuer">Amazon Web Services · Academy</div>
+        <div class="cert-year">2026 · 20h · <a href="https://www.credly.com/go/q2IgSeAR" target="_blank" style="font-size:10px">Verify ↗</a></div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-icon" style="background:rgba(220,30,30,.1)">🔒</div>
+      <div>
+        <div class="cert-name">HCIA-Security V4.0</div>
+        <div class="cert-issuer">Huawei</div>
+        <div class="cert-year">2026</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-icon" style="background:rgba(0,120,212,.1)">🛡️</div>
+      <div>
+        <div class="cert-name">Network Security</div>
+        <div class="cert-issuer">Cisco Networking Academy · ENSA Khouribga</div>
+        <div class="cert-year">Dec 2025</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-icon" style="background:rgba(0,120,212,.1)">🌐</div>
+      <div>
+        <div class="cert-name">CCNA: Switching, Routing & Wireless</div>
+        <div class="cert-issuer">Cisco Networking Academy · ENSA Khouribga</div>
+        <div class="cert-year">Sep 2025</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-icon" style="background:rgba(0,120,212,.1)">📡</div>
+      <div>
+        <div class="cert-name">Cisco Certified Network Associate (CCNA)</div>
+        <div class="cert-issuer">Cisco</div>
+        <div class="cert-year">2024</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-icon" style="background:rgba(220,50,50,.1)">🏗️</div>
+      <div>
+        <div class="cert-name">Red Hat System Administration I (RH124)</div>
+        <div class="cert-issuer">Red Hat</div>
+        <div class="cert-year">2024</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-icon" style="background:rgba(220,100,0,.1)">🔍</div>
+      <div>
+        <div class="cert-name">Introduction to the Threat Landscape 2.0</div>
+        <div class="cert-issuer">Fortinet</div>
+        <div class="cert-year">2024</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <div class="section-label">// 04 — Skills</div>
+    <h2 class="section-title">Technical Stack</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-layout">
+
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">⚙ Operating Systems</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Linux (Ubuntu/RHEL)</span>
+        <span class="skill-tag">Windows Server</span>
+        <span class="skill-tag">Kali Linux</span>
+      </div>
+    </div>
+
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">🔐 Cybersecurity</div>
+      <div class="skill-tags">
+        <span class="skill-tag">ISO 27005</span>
+        <span class="skill-tag">EBIOS RM</span>
+        <span class="skill-tag">MITRE ATT&CK</span>
+        <span class="skill-tag">STRIDE</span>
+        <span class="skill-tag">OWASP</span>
+        <span class="skill-tag">EDR/XDR</span>
+        <span class="skill-tag">SIEM</span>
+        <span class="skill-tag">IDS/IPS</span>
+        <span class="skill-tag">PKI</span>
+        <span class="skill-tag">IPsec</span>
+      </div>
+    </div>
+
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">🌐 Networks & Protocols</div>
+      <div class="skill-tags">
+        <span class="skill-tag">TCP/IP</span>
+        <span class="skill-tag">SSH</span>
+        <span class="skill-tag">MQTT</span>
+        <span class="skill-tag">Modbus TCP</span>
+        <span class="skill-tag">CAN</span>
+        <span class="skill-tag">DNP3</span>
+        <span class="skill-tag">SCADA</span>
+        <span class="skill-tag">VPN</span>
+        <span class="skill-tag">ACL/NAT</span>
+      </div>
+    </div>
+
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">🛠 Security Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Wazuh</span>
+        <span class="skill-tag">Suricata</span>
+        <span class="skill-tag">pfSense</span>
+        <span class="skill-tag">Wireshark</span>
+        <span class="skill-tag">Nmap</span>
+        <span class="skill-tag">PEStudio</span>
+        <span class="skill-tag">Procmon</span>
+        <span class="skill-tag">Regshot</span>
+        <span class="skill-tag">Sysmon</span>
+      </div>
+    </div>
+
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">💻 Scripting & Dev</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Bash</span>
+        <span class="skill-tag">PowerShell</span>
+        <span class="skill-tag">C</span>
+        <span class="skill-tag">LaTeX</span>
+        <span class="skill-tag">Git</span>
+      </div>
+    </div>
+
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">☁ Cloud & Virtualisation</div>
+      <div class="skill-tags">
+        <span class="skill-tag">AWS (IAM/EC2/Lambda)</span>
+        <span class="skill-tag">VMware ESXi</span>
+        <span class="skill-tag">Hyper-V</span>
+        <span class="skill-tag">VirtualBox</span>
+        <span class="skill-tag">TrueNAS</span>
+        <span class="skill-tag">Ansible</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-in">
+    <div class="section-label">// 05 — Contact</div>
+    <h2 class="section-title">Let's Connect</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="contact-grid">
+    <div class="fade-in">
+      <p style="font-size:16px;color:var(--text);line-height:1.7;margin-bottom:24px;">
+        I'm actively looking for a <strong style="color:var(--green)">6-month end-of-studies internship (PFA)</strong>
+        in cybersecurity — OT/ICS security, SOC operations, PKI, or critical systems.<br><br>
+        Feel free to reach out on any channel below.
+      </p>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--text-dim);padding:16px;background:var(--bg3);border:1px solid var(--border);border-radius:4px;">
+        <span class="t-green">$</span> Available for PFA internship — 2026<br>
+        <span class="t-green">$</span> Location: Morocco · Open to relocation<br>
+        <span class="t-green">$</span> Languages: French · English · Arabic
+      </div>
+    </div>
+
+    <div class="fade-in">
+      <a href="mailto:othmane.nechchadi@gmail.com" class="contact-link">
+        <span class="contact-link-icon">✉</span>
+        <div>
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-value">othmane.nechchadi@gmail.com</span>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/othmane-nechchadi" target="_blank" class="contact-link">
+        <span class="contact-link-icon">in</span>
+        <div>
+          <span class="contact-link-label">LinkedIn</span>
+          <span class="contact-link-value">linkedin.com/in/othmane-nechchadi</span>
+        </div>
+      </a>
+      <a href="tel:+212664142883" class="contact-link">
+        <span class="contact-link-icon">☎</span>
+        <div>
+          <span class="contact-link-label">Phone</span>
+          <span class="contact-link-value">+212 664 142 883</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Othmane Nechchadi — ENSA Khouribga · RIC / Cybersecurity</span>
+  <span style="color:var(--green)">// Stay secure.</span>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const els = document.querySelectorAll('.fade-in');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
